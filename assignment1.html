@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Habit Tracker</title>
+
+<style>
+body{
+    text-align:center;
+    font-family:Arial;
+background-color: rgb(0, 195, 255);    
+
+}
+
+button{
+    margin:10px;
+    padding:8px 15px;
+}
+
+ul{
+    list-style-type:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1 id="welcome">Welcome to smart habit tracker site</h1>
+<h3 id="welcome1">a site where your habits define you</h3>
+
+<input type="text" placeholder="type a habit" id="habit">
+
+<br>
+
+<button id="store">Store</button>
+<button id="display">Display</button>
+
+<ul id="list"></ul>
+
+
+<script>
+
+let btn = document.querySelector("#store")
+let input = document.querySelector("#habit")
+let display = document.querySelector("#display")
+let list = document.querySelector("#list")
+
+let habits = []
+
+
+btn.onclick = function(){
+
+    btn.innerText = "Stored"
+
+    habits.push(input.value)
+
+    input.value = ""
+
+    setTimeout(function(){
+        btn.innerText = "Store"
+    },1000)
+
+}
+
+
+display.onclick = function(){
+
+    list.innerHTML = ""
+
+    for(let i=0;i<habits.length;i++){
+
+        list.innerHTML += "<li>"+habits[i]+"</li>"
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
